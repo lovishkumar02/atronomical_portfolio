@@ -1,0 +1,133 @@
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.blog-filters span {
+  display: block;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-glow);
+  border-radius: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.blog-filters input:focus-visible + span {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.blog-filters input:checked + span,
+.blog-filters span:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.blog-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+
+.blog-feature {
+  grid-column: 1 / -1;
+}
+
+.reading-progress {
+  position: fixed;
+  inset: var(--header-height) 0 auto;
+  z-index: 51;
+  width: 100%;
+  height: 0.2rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
+.reading-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.reading-progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.article-outline a {
+  display: block;
+  padding-block: 0.55rem;
+  font-size: 0.95rem;
+  color: var(--accent-soft);
+}
+
+.article-outline a:hover,
+.article-body a {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.article-body {
+  max-width: 70ch;
+}
+
+.article-body > * + * {
+  margin-top: 1.25rem;
+}
+
+.article-body h2 {
+  font-size: 1.75rem;
+}
+
+.article-body h3 {
+  font-size: 1.35rem;
+}
+
+.article-body :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 2.5rem;
+}
+
+.article-body :is(a, :target) {
+  color: var(--accent-soft);
+}
+
+.article-body :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+  list-style: revert;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border-glow);
+  border-radius: 0.75rem;
+  background: #0d1117;
+  font-size: 0.9rem;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+@media (width >= 56rem) {
+  .article-layout:has(.article-outline) {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    gap: 3rem;
+  }
+
+  .article-outline {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    max-height: calc(100dvh - var(--header-height) - 3rem);
+    overflow-y: auto;
+  }
+}

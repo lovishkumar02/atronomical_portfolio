@@ -1,0 +1,25 @@
+---
+title: "Pipeline monitor"
+slug: pipeline-monitor
+summary: "A dashboard concept for spotting a delayed data refresh before it affects a report."
+domain: data
+date: null
+draft: true
+status: Concept
+problem: "A late source refresh can quietly make a downstream report stale."
+solution: "Compare each source's last successful refresh with its expected schedule and surface the first overdue dependency."
+impact: "Expected outcome: help an operator find the likely source of delay before a stale report is distributed."
+stack:
+  - Python
+  - SQL
+  - Data quality checks
+architecture:
+  - Source schedules
+  - Freshness checks
+  - Dependency view
+  - Alert summary
+repositoryUrl: null
+liveUrl: null
+---
+
+The proposed view compares each source’s last successful refresh with its expected schedule and highlights the first overdue step.

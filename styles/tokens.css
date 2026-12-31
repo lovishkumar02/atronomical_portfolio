@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+  --bg-deep: #01151e;
+  --bg-void: #000a0f;
+  --bg-panel: rgb(255 255 255 / 4%);
+  --border-glow: rgb(255 255 255 / 12%);
+  --text-primary: #f4f7fa;
+  --text-muted: #9fb3c0;
+  --metal-light: #dce7ee;
+  --metal-shadow: #465c74;
+
+  --devops-base: #2dd4bf;
+  --devops-soft: #82f3df;
+  --data-base: #a855f7;
+  --data-soft: #d8b4fe;
+  --speaking-base: #fb923c;
+  --speaking-soft: #ffbf86;
+
+  --accent: var(--devops-base);
+  --accent-soft: var(--text-primary);
+  --lift: 0.2rem;
+  --interaction: 200ms;
+}
+
+[data-domain="devops-cloud"] {
+  --accent: var(--devops-base);
+  --accent-soft: var(--devops-soft);
+}
+
+[data-domain="data"] {
+  --accent: var(--data-base);
+  --accent-soft: var(--data-soft);
+}
+
+[data-domain="speaking"] {
+  --accent: var(--speaking-base);
+  --accent-soft: var(--speaking-soft);
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --color-deep: var(--bg-deep);
+  --color-void: var(--bg-void);
+  --color-panel: var(--bg-panel);
+  --color-glow: var(--border-glow);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@theme {
+  --radius-panel: 1.5rem;
+  --text-hero: clamp(2.5rem, 8vw, 6.5rem);
+  --text-section: clamp(1.875rem, 4vw, 3.25rem);
+  --text-body: clamp(1rem, 1.4vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --tracking-label: 0.14em;
+  --spacing-gutter: clamp(1.25rem, 5vw, 4rem);
+  --spacing-panel: clamp(1.25rem, 2.5vw, 2rem);
+}

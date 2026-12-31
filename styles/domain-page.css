@@ -1,0 +1,70 @@
+.domain-hero {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-glow);
+}
+
+.domain-hero h1 {
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  letter-spacing: -0.05em;
+}
+
+.domain-hero .planet-scene {
+  width: min(100%, 29rem);
+}
+
+.domain-hero .planet-scene::before {
+  content: "";
+  position: absolute;
+  inset: -15% -5%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 68%
+  );
+}
+
+.domain-hero .domain-astra {
+  filter: drop-shadow(
+    0 0 1rem color-mix(in srgb, var(--accent) 45%, transparent)
+  );
+}
+
+.next-planet {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: fit-content;
+  margin-left: auto;
+  padding-block: 0.75rem;
+}
+
+.next-planet .planet {
+  width: 4.5rem;
+  flex: none;
+}
+
+.next-planet .planet-satellite {
+  transform: translate(50%, -50%) rotate(28deg) scale(0.28);
+}
+
+.next-planet:is(:hover, :focus-visible) p {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+@media (width < 48rem) {
+  .domain-hero .planet-scene {
+    max-width: 20rem;
+  }
+
+  .next-planet {
+    gap: 1rem;
+  }
+
+  .next-planet .planet {
+    width: 3.5rem;
+  }
+}

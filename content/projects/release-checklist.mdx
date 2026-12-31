@@ -1,0 +1,25 @@
+---
+title: "Release checklist"
+slug: release-checklist
+summary: "A deployment checklist that brings build results and rollback instructions together."
+domain: devops-cloud
+date: null
+draft: true
+status: Concept
+problem: "Release information is often split across build logs, environment settings and informal rollback notes."
+solution: "Bring the current release, required checks and the last known working version into one guided checklist."
+impact: "Expected outcome: make release readiness and rollback context easier to review in one place."
+stack:
+  - GitHub Actions
+  - Next.js
+  - Vercel
+architecture:
+  - Build results
+  - Release checks
+  - Approval state
+  - Rollback reference
+repositoryUrl: null
+liveUrl: null
+---
+
+The proposed checklist would show the current release, the last working version and the checks required before deployment.

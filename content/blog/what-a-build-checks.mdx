@@ -1,0 +1,25 @@
+---
+title: "What does a passing build tell you?"
+slug: what-a-build-checks
+summary: "A build can catch a broken import. How do you catch a broken journey through a site?"
+domain: devops-cloud
+date: null
+draft: true
+---
+
+## What the build checks
+
+A production build can catch an import that points to a missing file. In this portfolio, it also checks the metadata in each article and project. In a Bash script, use `set -e` to stop at the first failed check.
+
+```bash
+set -e
+pnpm lint
+pnpm typecheck
+pnpm build
+```
+
+## Follow a visitor’s path
+
+Start with one visitor goal, such as opening a project from the homepage. Follow the link and check that the destination explains the project you chose.
+
+Try the same route with the keyboard. Can you see which card has focus? When you press Enter, does the page title match the card?

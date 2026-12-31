@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  body {
+    @apply bg-deep font-sans text-body text-primary;
+  }
+
+  :where(h1, h2, h3) {
+    @apply font-display leading-tight font-bold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px var(--bg-void);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-panel border border-glow bg-panel backdrop-blur-md;
+    box-shadow: inset 0 1px var(--border-glow);
+  }
+
+  .mission-card {
+    --glow: color-mix(in srgb, var(--accent) 18%, transparent);
+    background-image: radial-gradient(
+      ellipse at top left,
+      var(--glow),
+      transparent 75%
+    );
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    transition:
+      box-shadow var(--interaction),
+      transform var(--interaction);
+  }
+
+  .mission-button {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border px-6 py-3 text-center text-base font-semibold;
+    transition:
+      box-shadow var(--interaction),
+      transform var(--interaction);
+  }
+
+  .mission-button:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  .mission-button[data-variant="primary"] {
+    @apply border-transparent text-void;
+    background: linear-gradient(115deg, var(--accent-soft), var(--accent));
+    box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+
+  .mission-button[data-variant="secondary"] {
+    @apply bg-panel text-accent-soft backdrop-blur-md;
+    border-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+  }
+
+  .mission-card:focus-within,
+  .mission-button:enabled:hover,
+  a.mission-button:hover {
+    box-shadow: 0 0 1.75rem color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  @media (hover: hover) {
+    .mission-card:hover {
+      box-shadow: 0 0 1.75rem var(--glow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mission-card:hover,
+      .mission-button:enabled:hover,
+      a.mission-button:hover {
+        transform: translateY(calc(-1 * var(--lift)));
+      }
+    }
+  }
+
+  .porthole-ring {
+    @apply rounded-full p-1;
+    background: linear-gradient(
+      135deg,
+      var(--metal-light),
+      var(--metal-shadow),
+      var(--metal-light)
+    );
+  }
+
+  .astra-image {
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 1.5rem 2.25rem rgb(0 0 0 / 45%));
+  }
+
+  .orbit-path {
+    border: 1px solid rgb(130 243 223 / 24%);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    box-shadow: 0 0 2rem rgb(45 212 191 / 7%);
+  }
+
+  .planet {
+    position: relative;
+    display: grid;
+    width: 9rem;
+    aspect-ratio: 1;
+    place-items: center;
+    isolation: isolate;
+  }
+
+  .planet__surface {
+    position: absolute;
+    inset: 12%;
+    z-index: 1;
+    overflow: hidden;
+    border: 0.18rem solid color-mix(in srgb, var(--accent-soft) 55%, #16223d);
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 33% 28%,
+        rgb(255 255 255 / 42%),
+        transparent 11%
+      ),
+      radial-gradient(
+        circle at 64% 69%,
+        rgb(1 21 30 / 42%) 0 13%,
+        transparent 14%
+      ),
+      linear-gradient(
+        145deg,
+        var(--accent-soft),
+        var(--accent) 46%,
+        #17213e 112%
+      );
+    box-shadow:
+      inset -1rem -1.1rem 1.4rem rgb(0 10 15 / 48%),
+      0 0 2.25rem color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .planet__ring {
+    position: absolute;
+    z-index: 2;
+    width: 118%;
+    height: 32%;
+    border: 0.24rem solid color-mix(in srgb, var(--accent-soft) 62%, #dce7ee);
+    border-radius: 50%;
+    transform: rotate(-14deg);
+    box-shadow: 0 0.2rem 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  .planet--data .planet__ring {
+    width: 91%;
+    height: 91%;
+    border-width: 1px;
+    border-style: dashed;
+    transform: rotate(28deg);
+  }
+
+  .satellite {
+    align-items: center;
+    filter: drop-shadow(0 0 0.7rem rgb(45 212 191 / 35%));
+    transform: rotate(12deg);
+  }
+
+  .satellite__panel {
+    width: 2.6rem;
+    height: 1.35rem;
+    border: 1px solid var(--devops-soft);
+    background: repeating-linear-gradient(
+      90deg,
+      #173c58 0 0.45rem,
+      #2dd4bf 0.5rem 0.55rem
+    );
+  }
+
+  .satellite__body {
+    width: 1.55rem;
+    height: 1.8rem;
+    border: 2px solid var(--metal-light);
+    border-radius: 0.35rem;
+    background: var(--metal-shadow);
+  }
+
+  .rocket {
+    position: relative;
+    display: inline-block;
+    width: 2.4rem;
+    height: 4.5rem;
+    border: 2px solid #16213d;
+    border-radius: 60% 60% 42% 42%;
+    background: var(--metal-light);
+  }
+
+  .rocket__window {
+    position: absolute;
+    top: 29%;
+    left: 50%;
+    width: 0.75rem;
+    aspect-ratio: 1;
+    border: 2px solid #16213d;
+    border-radius: 50%;
+    background: var(--devops-base);
+    transform: translateX(-50%);
+  }
+
+  .rocket__flame {
+    position: absolute;
+    top: 93%;
+    left: 50%;
+    width: 0.75rem;
+    height: 1.4rem;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(var(--speaking-base), transparent);
+    transform: translateX(-50%);
+  }
+
+  .skyline {
+    display: flex;
+    height: 5rem;
+    align-items: end;
+    gap: 0.35rem;
+  }
+
+  .skyline > span {
+    flex: 1;
+    border: 1px solid var(--metal-shadow);
+    background: repeating-linear-gradient(
+      0deg,
+      #06131f 0 0.6rem,
+      #164059 0.6rem 0.7rem
+    );
+  }
+
+  .pose-placeholder {
+    position: relative;
+    min-height: 14rem;
+    border: 1px dashed color-mix(in srgb, var(--accent) 52%, transparent);
+    border-radius: var(--radius-panel);
+    background: radial-gradient(
+      circle at 50% 34%,
+      var(--glow),
+      transparent 52%
+    );
+  }
+
+  .pose-placeholder__helmet,
+  .pose-placeholder__body,
+  .pose-placeholder__badge {
+    position: absolute;
+    left: 50%;
+    display: block;
+    transform: translateX(-50%);
+  }
+
+  .pose-placeholder__helmet {
+    top: 18%;
+    width: 4rem;
+    aspect-ratio: 1;
+    border: 0.35rem solid var(--metal-light);
+    border-radius: 50%;
+    background: #18223d;
+  }
+
+  .pose-placeholder__body {
+    top: 48%;
+    width: 6rem;
+    height: 6.8rem;
+    border: 0.35rem solid #18223d;
+    border-radius: 2.5rem 2.5rem 1rem 1rem;
+    background: #f1e9dc;
+  }
+
+  .pose-placeholder__badge {
+    top: 65%;
+    z-index: 1;
+    width: 1.3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}

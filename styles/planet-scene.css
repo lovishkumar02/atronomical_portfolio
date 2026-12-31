@@ -1,0 +1,81 @@
+.planet-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 21rem);
+  aspect-ratio: 1.45;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.planet-scene .orbit-path {
+  position: absolute;
+  width: 90%;
+  height: 56%;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  transition:
+    border-color var(--interaction),
+    box-shadow var(--interaction);
+}
+
+.planet-scene .planet {
+  width: 57%;
+  margin-right: 9%;
+}
+
+.domain-astra {
+  position: absolute;
+  right: 1%;
+  bottom: 3%;
+  width: 36%;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 0.4rem 0.5rem #000a);
+  transition: filter var(--interaction);
+}
+
+.planet-satellite {
+  display: flex;
+  position: absolute;
+  z-index: 3;
+  top: 32%;
+  right: 1%;
+  transform: translate(50%, -50%) rotate(28deg) scale(0.55);
+}
+
+.planet--devops-cloud .planet__ring {
+  box-shadow: 0 0.35rem 0 -1px var(--devops-base);
+}
+
+.constellation {
+  position: absolute;
+  z-index: 2;
+  width: 74%;
+  color: var(--data-soft);
+  filter: drop-shadow(0 0 4px white);
+}
+
+.planet--speaking .planet__ring,
+.signal-arcs,
+.signal-arcs::before {
+  position: absolute;
+  width: 94%;
+  aspect-ratio: 1;
+  height: auto;
+  border: 2px solid var(--speaking-soft);
+  border-radius: 50%;
+  transform: none;
+  box-shadow: none;
+  mask-image: linear-gradient(90deg, black 4%, transparent 24% 76%, black 96%);
+}
+
+.signal-arcs {
+  width: 112%;
+  opacity: 0.7;
+}
+
+.signal-arcs::before {
+  content: "";
+  inset: 8%;
+  width: auto;
+  mask-image: none;
+}

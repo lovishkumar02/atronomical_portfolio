@@ -1,0 +1,238 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hero-grid {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 3rem;
+}
+
+.hero-name {
+  font-size: clamp(2.5rem, 11vw, 5rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.hero-astra {
+  position: relative;
+  width: min(68vw, 18rem);
+  margin-inline: auto;
+}
+
+/* A diagonal band of starlight behind the figure. */
+.hero-astra::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% -110%;
+  transform: rotate(-34deg);
+  background:
+    radial-gradient(circle at 23% 44%, #fff 0.6px, transparent 1.2px) 0 0 / 37px
+      53px,
+    radial-gradient(circle at 64% 63%, #a6f5ff 0.5px, transparent 1px) 0 0 /
+      29px 41px,
+    radial-gradient(circle at 52% 25%, #d8b4fe 0.7px, transparent 1.4px) 0 0 /
+      83px 67px,
+    radial-gradient(ellipse at 70% 45%, rgb(45 212 191 / 25%), transparent 45%),
+    radial-gradient(ellipse at 30% 58%, rgb(168 85 247 / 30%), transparent 50%),
+    radial-gradient(ellipse, rgb(106 135 248 / 24%), transparent 65%);
+  mask-image: radial-gradient(ellipse, black 15%, transparent 70%);
+}
+
+/* The illuminated edge of the planet curves up behind Astra. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  bottom: -28rem;
+  width: max(115%, 50rem);
+  height: 34rem;
+  border-radius: 50%;
+  transform: rotate(-10deg);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(45 212 191 / 32%), transparent 28%),
+    linear-gradient(#152745, transparent 38%);
+  border-top: 2px solid #a9f9f3;
+  box-shadow:
+    0 -3px 8px rgb(45 212 191 / 65%),
+    0 -12px 42px rgb(57 141 249 / 28%),
+    0 -1px 0 5px rgb(161 216 255 / 10%);
+  mask-image: linear-gradient(black, transparent 32%);
+}
+
+.hero-star {
+  position: absolute;
+  top: 18%;
+  left: -6%;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 1rem 0.2rem #82f3df,
+    0 0 0.25rem white;
+}
+
+.hero-star::before,
+.hero-star::after {
+  content: "";
+  position: absolute;
+  inset: -0.85rem 40%;
+  background: linear-gradient(transparent, white, transparent);
+}
+
+.hero-star::after {
+  transform: rotate(90deg) scaleY(0.7);
+}
+
+.hero-astra .astra-image {
+  position: relative;
+  mix-blend-mode: normal;
+}
+
+@media (width < 48rem) {
+  .hero-actions .mission-button {
+    padding-inline: 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 1fr;
+    min-height: min(48rem, calc(100svh - var(--header-height)));
+    padding-block: 4rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+  }
+
+  .hero-astra {
+    width: min(36vw, 26rem);
+  }
+
+  .hero::after {
+    left: 35%;
+    bottom: -24rem;
+    width: 95%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-astra .astra-image {
+    animation: float-astra 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes float-astra {
+    from {
+      transform: translateY(-0.6rem) rotate(-1deg);
+    }
+    to {
+      transform: translateY(0.6rem) rotate(1deg);
+    }
+  }
+}
+
+.space-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 92% 18%, rgb(45 212 191 / 9%), transparent 38%),
+    radial-gradient(ellipse at 8% 75%, rgb(168 85 247 / 9%), transparent 36%),
+    linear-gradient(var(--bg-deep), var(--bg-void));
+}
+
+.stars {
+  position: absolute;
+  inset: -3rem;
+  background-size: var(--tile);
+  background-image:
+    radial-gradient(circle at 12% 35%, white 0, transparent var(--radius)),
+    radial-gradient(circle at 73% 14%, white 0, transparent var(--radius)),
+    radial-gradient(circle at 52% 78%, white 0, transparent var(--radius)),
+    radial-gradient(circle at 89% 56%, white 0, transparent var(--radius)),
+    radial-gradient(circle at 27% 91%, white 0, transparent var(--radius));
+  mask-image: linear-gradient(90deg, black, rgb(0 0 0 / 40%) 32%, black 85%);
+}
+
+.stars-distant {
+  --tile: 237px 281px;
+  --radius: 1.25px;
+  opacity: 0.45;
+  background-position: 5rem 2rem;
+}
+
+.stars-middle {
+  --tile: 391px 347px;
+  --radius: 1.75px;
+  opacity: 0.55;
+  background-position: 9rem 12rem;
+}
+
+.stars-near {
+  --tile: 631px 547px;
+  --radius: 2.25px;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stars {
+    animation: drift 100s ease-in-out infinite alternate;
+  }
+
+  .stars-middle {
+    animation-duration: 72s;
+    animation-direction: alternate-reverse;
+  }
+
+  .stars-near {
+    animation-duration: 52s;
+  }
+
+  .space-sky::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    right: 6%;
+    width: 7rem;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    opacity: 0;
+    animation: meteor 23s 4s linear infinite;
+  }
+
+  @keyframes drift {
+    to {
+      transform: translate(1.5rem, -2rem);
+    }
+  }
+
+  @keyframes meteor {
+    0% {
+      transform: translate(0, 0) rotate(-35deg);
+    }
+    1% {
+      opacity: 0.7;
+    }
+    5%,
+    100% {
+      opacity: 0;
+      transform: translate(-32vw, 22vw) rotate(-35deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,112 @@
+.project-track {
+  --gap: 1.25rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--gap);
+  margin: 1rem -0.5rem 0;
+  padding: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--metal-shadow) transparent;
+}
+
+.project-track li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.carousel-control {
+  width: 3rem;
+  padding: 0;
+  font-size: 1.4rem;
+}
+
+.carousel-control[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-track {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (width >= 40rem) {
+  .project-track {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+
+@media (width >= 64rem) {
+  .project-track {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
+.mission-log {
+  margin-left: 0.5rem;
+  border-left: 1px dashed var(--metal-shadow);
+}
+
+.mission-log li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.mission-log li + li {
+  margin-top: 1.75rem;
+}
+
+.mission-log li::before {
+  content: "";
+  position: absolute;
+  left: -0.44rem;
+  top: 0.45rem;
+  width: 0.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent-soft);
+  background: var(--bg-deep);
+  box-shadow: 0 0 0.8rem var(--accent);
+}
+
+.signal-panel {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at 85% 50%, #2dd4bf20, transparent 48%),
+    var(--bg-panel);
+}
+
+.signal-art {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 1.5rem,
+    #82f3df44 1.55rem 1.6rem
+  );
+  mask-image: radial-gradient(ellipse, black 35%, transparent 72%);
+}
+
+@media (width >= 48rem) {
+  .signal-panel {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .signal-art {
+    min-height: 14rem;
+  }
+
+  .signal-art .satellite {
+    transform: rotate(-24deg) scale(1.6);
+  }
+}

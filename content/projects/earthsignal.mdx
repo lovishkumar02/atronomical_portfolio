@@ -1,0 +1,24 @@
+﻿---
+title: "EarthSignal"
+slug: earthsignal
+summary: "Our interactive map shows where NASA records reveal significant environmental trends across 735 Indian districts."
+domain: data
+date: null
+draft: false
+status: Completed
+problem: "Environmental measurements fluctuate from year to year. Testing hundreds of districts also increases the chance of flagging trends by accident."
+solution: "We used the Mann-Kendall test to detect trends and Sen’s slope with confidence intervals to estimate their size. We applied a false discovery rate correction across tests."
+impact: "EarthSignal earned Team Friday a nomination for global judging in the 2026 NASA Space Apps Challenge."
+stack: ["NASA satellite and model data", "Mann-Kendall test", "Sen’s slope"]
+architecture:
+  [
+    "NASA records",
+    "District trend estimates",
+    "False discovery rate correction",
+    "Interactive map",
+  ]
+repositoryUrl: null
+liveUrl: https://earthsignal.vercel.app/
+---
+
+I led much of the data work for Team Friday. We wanted people exploring the map to be able to answer two questions about their district. How quickly are conditions changing? How strong is the evidence for that trend?

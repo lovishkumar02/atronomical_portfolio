@@ -1,0 +1,93 @@
+.star-chart {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(circle at 12% 23%, #fff9 0.7px, transparent 1.5px) 0 0 /
+      109px 91px,
+    radial-gradient(circle at 70% 83%, #b5d8ff88 0.6px, transparent 1.4px) 0 0 /
+      67px 117px,
+    radial-gradient(ellipse at top, #152b46aa, transparent 70%),
+    #02111d;
+}
+
+.planet-link {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.85rem;
+  padding: 1.5rem 1rem 2rem;
+  border-radius: var(--radius-panel);
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 62%
+  );
+}
+
+.planet-link h3 {
+  max-width: 15em;
+  align-self: center;
+}
+
+.explore-link {
+  color: var(--accent-soft);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.planet-link:is(:hover, :focus-visible) .orbit-path {
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.planet-link:is(:hover, :focus-visible) .domain-astra {
+  filter: drop-shadow(0 0 0.7rem var(--accent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-link .domain-astra {
+    transition:
+      filter var(--interaction),
+      transform var(--interaction);
+  }
+
+  .planet-link:is(:hover, :focus-visible) .domain-astra {
+    transform: translateY(-0.5rem) rotate(5deg);
+  }
+}
+
+@media (width < 48rem) {
+  .planet-link + .planet-link {
+    border-top: 1px solid var(--border-glow);
+  }
+}
+
+@media (width >= 48rem) {
+  .star-chart {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+  }
+
+  .star-chart::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 7% 4% auto;
+    height: 34%;
+    border: 1px dashed #a2c8ee55;
+    border-radius: 50%;
+    transform: rotate(-5deg);
+  }
+
+  .planet-link {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    padding-block: 2rem 2.5rem;
+  }
+}
